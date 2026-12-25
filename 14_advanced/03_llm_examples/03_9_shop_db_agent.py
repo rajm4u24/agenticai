@@ -88,8 +88,8 @@ agent = Agent(
 
 result = Runner.run_sync(
     agent,
-    #"What is the status of order 103?"   # -> get_order
-    "Which customers have spent more than Rs 20,000 in total?"  # -> run_sql
+    "What is the status of order 103?"   # -> get_order
+    # "Which customers have spent more than Rs 20,000 in total?"  # -> run_sql
 )
 
 print(result.final_output)

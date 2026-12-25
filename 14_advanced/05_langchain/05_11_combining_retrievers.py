@@ -13,7 +13,9 @@ from langchain_community.document_loaders import PyPDFLoader, NotionDirectoryLoa
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
-from langchain.retrievers import EnsembleRetriever
+# from langchain.retrievers import EnsembleRetriever
+from langchain_classic.retrievers import EnsembleRetriever
+
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")

@@ -44,4 +44,4 @@ demo = gr.Interface(
 )
 
 # Step 3: start the web server
-demo.launch()
+demo.launch(share=True)

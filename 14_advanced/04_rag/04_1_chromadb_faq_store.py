@@ -15,6 +15,8 @@ import os
 import chromadb
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+print("BASE_DIR", BASE_DIR)
+print("__file__", __file__)
 
 with open(os.path.join(BASE_DIR, "faq.csv"), encoding="utf-8") as f:
     FAQ = list(csv.DictReader(f))[:4]

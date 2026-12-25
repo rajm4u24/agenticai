@@ -33,6 +33,8 @@ QUESTIONS = [
 ]
 
 # Step 1: load the key - TODO
+load_dotenv(override=True)
+
 
 
 # Step 2: the model
@@ -42,14 +44,24 @@ llm = ChatOpenAI(model="gpt-4o-mini")
 # Step 3: one by one
 def ask_one_by_one():
     pass   # TODO: invoke() each question, print it, return the seconds taken
+    start = time.time()
+    for q in QUESTIONS:
+        print(llm.invoke(q).content, "\n")
+    print(f"Sync total: {time.time() - start:.1f} s\n")
 
 
 # Step 4: all at once
 async def ask_all_at_once():
-    pass   # TODO: ainvoke() + asyncio.gather(), print each answer, return the seconds taken
-
+    # TODO: ainvoke() + asyncio.gather(), print each answer, return the seconds taken
+    start = time.time()
+    results = await asyncio.gather(*(llm.ainvoke(q) for q in QUESTIONS))
+    for r in results:
+        print(r.content, "\n")
+    print(f"Async total: {time.time() - start:.1f} s")
 
 # Step 5: run both and compare - TODO
+ask_one_by_one()
+asyncio.run(ask_all_at_once())
 
 # Problem 3 - your answer:
 #

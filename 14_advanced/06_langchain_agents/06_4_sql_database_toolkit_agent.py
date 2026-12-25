@@ -2,7 +2,11 @@
 # LangChain's SQL toolkit gives it four tools: list tables, read a table's columns,
 # check a query, run a query. Our own small loop runs the tools the model asks for,
 # until the model stops asking and gives the answer.
+<<<<<<<< HEAD:14_advanced/06_langchain_agents/06_4_sql_database_toolkit_agent.py
 # Uses shop.db: run ../10_mcp/10_1_create_database.py once first.
+========
+# Uses shop.db: run 3_4_create_database.py once first.
+>>>>>>>> upstream/main:16_PGP-Agentic/4_autonomous_ai_systems_and_multi_agent_orchestration/code/session_3/3_5_sql_database_toolkit_agent.py
 
 import os
 from dotenv import load_dotenv
@@ -16,7 +20,11 @@ load_dotenv(override=True)
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
 
 # Step 1: connect to the shop database and get the four ready-made tools
+<<<<<<<< HEAD:14_advanced/06_langchain_agents/06_4_sql_database_toolkit_agent.py
 db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "10_mcp", "shop.db")
+========
+db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shop.db")
+>>>>>>>> upstream/main:16_PGP-Agentic/4_autonomous_ai_systems_and_multi_agent_orchestration/code/session_3/3_5_sql_database_toolkit_agent.py
 db = SQLDatabase.from_uri(f"sqlite:///{os.path.abspath(db_path)}")
 tools = SQLDatabaseToolkit(db=db, llm=llm).get_tools()
 tools_by_name = {t.name: t for t in tools}

@@ -19,6 +19,7 @@ with open(os.path.join(BASE_DIR, "faq.csv"), encoding="utf-8") as f:
 model = SentenceTransformer("all-MiniLM-L6-v2")
 vectors = model.encode([row["question"] for row in FAQ])     # 48 rows x 384 numbers
 size = vectors.shape[1]
+print("size",size)
 
 # Step 2: three indexes over the same vectors
 flat = faiss.IndexFlatL2(size)
@@ -32,6 +33,7 @@ hnsw = faiss.IndexHNSWFlat(size, 32)   # up to 32 neighbours per vector
 for index in [flat, ivf, hnsw]:
     index.add(vectors)
 print(f"{flat.ntotal} vectors of {size} numbers in each index\n")
+print("index",index);
 
 # Step 3: search all three - FAISS returns distances and row numbers
 question = "My parcel hasn't come yet - where is it?"
